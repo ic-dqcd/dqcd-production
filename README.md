@@ -49,7 +49,7 @@ scram build
 ```
 See [https://github.com/prijb/nanotron/tree/Parking](https://github.com/prijb/nanotron/tree/Parking) for more details.
 
-To run a production, be sure to load the following additional configuration, needed to rectify the proxy manager paths:
+To run a production or `crab` commands, be sure to load the following additional configuration, needed to rectify the proxy manager paths:
 ```
 # Script for sourcing CMS related stuff
 source /cvmfs/cms.cern.ch/cmsset_default.sh

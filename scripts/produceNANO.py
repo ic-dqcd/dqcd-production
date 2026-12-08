@@ -72,6 +72,10 @@ if options.isData:
         process = cms.Process('NANO',eras.Run3)
     elif '2024' in options.year:
         process = cms.Process('NANO',eras.Run3)
+    elif '2025' in options.year:
+        process = cms.Process('NANO',eras.Run3)
+    elif '2026' in options.year:
+        process = cms.Process('NANO',eras.Run3)
     else:
         process = cms.Process('NANO',eras.Run2_2016,eras.run2_nanoAOD_94X2016)
 
@@ -88,6 +92,10 @@ else:
     elif '2023' in options.year:
         process = cms.Process('NANO',eras.Run3)
     elif '2024' in options.year:
+        process = cms.Process('NANO',eras.Run3)
+    elif '2025' in options.year:
+        process = cms.Process('NANO',eras.Run3)
+    elif '2026' in options.year:
         process = cms.Process('NANO',eras.Run3)
     else:
         process = cms.Process('NANO',eras.Run2_2016,eras.run2_nanoAOD_94X2016)
@@ -219,8 +227,12 @@ if options.isData:
         process.GlobalTag = GlobalTag(process.GlobalTag, '140X_dataRun3_v14', '')
     elif '2024' in options.year:
         process.GlobalTag = GlobalTag(process.GlobalTag, '140X_dataRun3_v14', '')
+    elif '2025' in options.year:
+        process.GlobalTag = GlobalTag(process.GlobalTag, '140X_dataRun3_v14', '')
+    elif '2026' in options.year:
+        process.GlobalTag = GlobalTag(process.GlobalTag, '140X_dataRun3_v14', '')
     else:
-        raise ValueError("Only 2016, 2017, 2018, 2022preEE, 2022postEE, 2023preBPix, 2023postBPix, 2024 are allowed.")
+        raise ValueError("Only 2016, 2017, 2018, 2022preEE, 2022postEE, 2023preBPix, 2023postBPix, 2024, 2025, 2026 are allowed.")
     jetCorrectionsAK4PFchs = ('AK4PFchs', ['L1FastJet', 'L2Relative', 'L3Absolute','L2L3Residual'], 'None')
 else:
     if options.year == '2016':
@@ -239,6 +251,10 @@ else:
         process.GlobalTag = GlobalTag(process.GlobalTag, '140X_mcRun3_2023_realistic_postBPix_v26', '')
     elif options.year == '2024':
         process.GlobalTag = GlobalTag(process.GlobalTag, '140X_mcRun3_2024_realistic_v10', '')
+    #elif options.year == '2025':
+    #    process.GlobalTag = GlobalTag(process.GlobalTag, '140X_mcRun3_2024_realistic_v10', '')
+    #elif options.year == '2026':
+    #    process.GlobalTag = GlobalTag(process.GlobalTag, '140X_mcRun3_2024_realistic_v10', '')
     else:
         raise ValueError("Only 2016, 2017, 2018, 2022preEE, 2022postEE, 2023preBPix, 2023postBPix, 2024 are allowed.")
     jetCorrectionsAK4PFchs = ('AK4PFchs', ['L1FastJet', 'L2Relative', 'L3Absolute'], 'None')
@@ -455,19 +471,21 @@ Path=["HLT_Mu7_IP4","HLT_Mu8_IP6","HLT_Mu8_IP5","HLT_Mu8_IP3","HLT_Mu8p5_IP3p5",
 #    Path = ['HLT_DoubleMu4_3_LowMass', 'HLT_DoubleMu4_LowMass_Displaced', 'HLT_Dimuon10_Upsilon_y1p4']
 
 # Individually define unprescaled HLT paths
-if "2022" in options.year:
+#if "2022" in options.year:
+#    Path = [
+#        "HLT_DoubleMu4_3_LowMass",
+#        "HLT_DoubleMu4_LowMass_Displaced"
+#    ]
+
+#elif "2023" in options.year:
+elif any(year in options.year for year in ("2022", "2023")):
     Path = [
         "HLT_DoubleMu4_3_LowMass",
         "HLT_DoubleMu4_LowMass_Displaced"
     ]
 
-elif "2023" in options.year:
-    Path = [
-        "HLT_DoubleMu4_3_LowMass",
-        "HLT_DoubleMu4_LowMass_Displaced"
-    ]
-
-elif "2024" in options.year:
+#elif "2024" in options.year:
+elif any(year in options.year for year in ("2024", "2025", "2026")):
     Path = [
         "HLT_DoubleMu4_3_LowMass",
         "HLT_DoubleMu4_LowMass_Displaced",
